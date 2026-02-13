@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f9a8a8, #fbc2c2);
+    font-family: 'Georgia', serif;
+}
+
+/* Container */
+.container {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+/* Envelope base */
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Top flap */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff5c8a;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    border-radius: 12px;
+}
+
+/* Letter inside */
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    background: #fff;
+    top: 20px;
+    left: 5%;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    line-height: 1.5;
+    transform: translateY(40px);
+    opacity: 0;
+    transition: all 1s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Open animation */
+.container.open .flap {
+    transform: rotateX(180deg);
+}
+
+.container.open .letter {
+    transform: translateY(-120px);
+    opacity: 1;
+}
+
+/* Text styles */
+h1 {
+    color: #ff4d6d;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #444;
+    font-size: 14px;
+}
+
+.signature {
+    margin-top: 10px;
+    font-style: italic;
+    color: #ff4d6d;
+}
+
+/* Hint text */
+.hint {
+    position: absolute;
+    bottom: -35px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {opacity: 0.5;}
+    50% {opacity: 1;}
+    100% {opacity: 0.5;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="openLetter()">
+    <div class="envelope"></div>
+    <div class="flap"></div>
+
+    <div class="letter">
+        <h1>Happy Valentine’s Day, my love ❤️</h1>
+        <p>
+        Being apart today only makes me realize how much you mean to me.
+        I wish I could be holding you right now, but until then, know that my heart is wrapped around yours.
+        You’re not just my Valentine—you’re someone I choose every day.
+        I’m counting the moments until the 16th, when I finally get to see you and make up for every second we’ve been apart.
+        </p>
+        <p>You are deeply loved, today and always.</p>
+        <div class="signature">
+            Always yours,<br>
+            Lance
+        </div>
+    </div>
+
+    <div class="hint">Tap to open 💌</div>
+</div>
+
+<script>
+function openLetter() {
+    document.querySelector('.container').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
